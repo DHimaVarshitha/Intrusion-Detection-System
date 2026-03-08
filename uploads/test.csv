@@ -1,0 +1,4 @@
+packet_size,duration,src_bytes,dst_bytes,flag
+500,0.5,200,200,0
+100,0.1,100,50,1
+1500,0.05,100,0,1

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepGuard IDS | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Intrusion Detection System</h1>
+            <p class="subtitle">Next-Gen Threat Intelligence</p>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Left Side: Control Panel -->
+            <section class="glass-panel">
+                <h2 class="section-title">📡 Threat Analysis</h2>
+                <div class="file-drop-area" id="drop-area">
+                    <div class="file-icon">📁</div>
+                    <span class="file-msg">Drag & Drop Traffic Data</span>
+                    <input class="file-input" type="file" accept=".csv, .xlsx, .xls, .json">
+                </div>
+                
+                <p style="margin-top: 1rem; color: var(--text-dim); font-size: 0.8rem; text-align: center;">
+                    Supported: CSV, XLSX, JSON (Auto-Mapping Enabled)
+                </p>
+
+                <button class="analyze-btn" disabled>
+                    <span class="btn-text">Execute AI Scan</span>
+                    <span class="loader"></span>
+                </button>
+            </section>
+
+            <!-- Right Side: Recent Activity -->
+            <section class="glass-panel">
+                <h2 class="section-title">📜 Recent Activity</h2>
+                <div class="log-table-container" id="log-container">
+                    <!-- Logs will be dynamically loaded here -->
+                    <div class="log-entry" style="text-align: center; color: var(--text-dim);">
+                        Retrieving activity logs...
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Dynamic Results Section -->
+        <section class="results-container" id="results-area">
+            <div class="glass-panel" style="margin-top: 2rem;">
+                <h2 class="section-title">🔍 Scan Results</h2>
+                
+                <div class="metrics-row">
+                    <div class="metric-card">
+                        <div class="metric-label">Threat Class</div>
+                        <div class="metric-value" id="attack-type">Pending</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Probability</div>
+                        <div class="metric-value" id="confidence">0%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Risk Level</div>
+                        <div class="metric-value" id="severity">Low</div>
+                    </div>
+                </div>
+
+                <div class="precautions-box">
+                    <h3 class="section-title" style="font-size: 1.1rem; margin-bottom: 1rem;">🛡️ Recovery & Mitigation Protocol</h3>
+                    <div id="precautions-list">
+                        <!-- Items injected here -->
+                    </div>
+                </div>
+                
+                <p id="analysis-details" style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-dim); border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1rem;">
+                    Waiting for analysis...
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
